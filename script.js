@@ -39,3 +39,41 @@ fadeEls.forEach(el => {
   el.style.transition = 'opacity .5s ease, transform .5s ease';
   observer.observe(el);
 });
+
+// CONTACT FORM — submit to Web3Forms without leaving the page
+const contactForm = document.getElementById('contactForm');
+const formStatus  = document.getElementById('formStatus');
+
+if (contactForm) {
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = contactForm.querySelector('button[type="submit"]');
+    const btnText = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    formStatus.textContent = '';
+    formStatus.className = 'form__status';
+
+    try {
+      const res = await fetch(contactForm.action, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(contactForm)
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        contactForm.reset();
+        formStatus.textContent = "Thanks! Your message has been sent — we'll be in touch within one business day.";
+        formStatus.classList.add('form__status--ok');
+      } else {
+        throw new Error(data.message || 'Submission failed');
+      }
+    } catch (err) {
+      formStatus.textContent = 'Sorry, something went wrong. Please try again or email us directly.';
+      formStatus.classList.add('form__status--err');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = btnText;
+    }
+  });
+}

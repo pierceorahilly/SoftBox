@@ -276,7 +276,11 @@
         </div>
       </div>
       <div class="contact__right">
-        <form class="form" action="https://formspree.io/f/xeepwyql" method="POST">
+        <form class="form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="c52f9e8a-f0aa-4189-9193-2fd78a7b7bd3" />
+          <input type="hidden" name="subject" value="New enquiry from Softbox website" />
+          <input type="hidden" name="from_name" value="Softbox Website" />
+          <input type="checkbox" name="botcheck" class="form__botcheck" style="display:none" tabindex="-1" autocomplete="off" />
           <div class="form__row">
             <div class="form__group">
               <label for="fname">First name</label>
@@ -311,6 +315,7 @@
             <textarea id="msg" name="message" rows="3" placeholder="A web app, a mobile app, an AI feature, or a process you want automated…"></textarea>
           </div>
           <button type="submit" class="btn btn--primary btn--lg btn--full">Send Message →</button>
+          <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
           <p class="form__note">No spam. No commitment. We'll be in touch within one business day.</p>
         </form>
       </div>
